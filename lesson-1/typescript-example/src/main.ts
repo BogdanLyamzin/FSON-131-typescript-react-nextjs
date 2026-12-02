@@ -273,7 +273,7 @@ const canWatchMovie = (age: number, minimumAge: number): boolean => {
 console.log(calculateTravelTimer(20, 18));
 
 const showFlightNotification = (flightNumber: number, gate: string): void => {
-  return `Flight: ${flightNumber} - ${gate}`;
+  console.log(`Flight: ${flightNumber} - ${gate}`);
 };
 
 type WercherRport = {
@@ -284,9 +284,13 @@ type WercherRport = {
 
 const showWeatherReport = ({
   city,
-  temparature,
+  temperature,
+  humidity,
 }: WercherRport) => {
-  console.log(`${city}: ${temperatues}`);
+  console.log(
+    `${city}: ${temperature}°C, humidity ${humidity}%`
+  );
+
 };
 
 showWeatherReport({
@@ -295,13 +299,18 @@ showWeatherReport({
   humidity: 75,
 });
 
-const formartAddress = (street: string, house: number, appartment?: number): string => {
-  return `${street}`;
+const formartAddress = (street: string, house: number, apartment?: number): string => {
+  if (apartment !== undefined) {
+    return `${street} ${house}, apartment ${apartment}`;
+  }
+
+  return `${street} ${house}`;
+
 }
 
 formartAddress("Park street", 5, 15);
 formartAddress("Park street", 5);
 
 const setAlarm = (hour = 7, minutes = 30)=> {
-
+console.log(`Alarm set for ${hour}:${minutes}`);
 }
