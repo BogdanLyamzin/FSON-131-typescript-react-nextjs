@@ -2,20 +2,16 @@ import { Header } from "../Header/Header";
 import { BudgetSummary } from "../BudgetSummary/BudgetSummary";
 import { ExpensesList } from "../ExpensesList/ExpensesList";
 
-import "./App.css";
+import styles from "./App.module.css";
 
-// JSX - JavaScript XML - роширений синтаксис JavaScript
-
-function App() {
+export function App() {
   return (
-    <>
-     <Header />
-      <main>
+    <div className={styles.container}>
+      <Header />
+      <main className={styles.main}>
         <BudgetSummary />
         <ExpensesList />
       </main>
-    </>
+    </div>
   );
 }
-
-export default App;

@@ -13,7 +13,7 @@ export const expenses: Expense[] = [
   },
     {
     id: 3,
-    title: "Entertaimant",
+    title: "Entertainment",
     amount: 50,
   },
     {

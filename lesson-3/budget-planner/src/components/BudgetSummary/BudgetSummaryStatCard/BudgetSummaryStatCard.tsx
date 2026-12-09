@@ -1,13 +1,21 @@
-type BudgetSummaryStatCardProps = {
-    title: string;
-    value: string;
-}
+import clsx from "clsx";
+import styles from "./BudgetSummaryStatCard.module.css";
 
-export function BudgetSummaryStatCard({title, value}: BudgetSummaryStatCardProps) {
-    return (
-        <div>
-            <h3>{title}</h3>
-            <p>{value}</p>
-        </div>
-    )
+type BudgetSummaryStatCardProps = {
+  title: string;
+  value: string;
+  variant?: "blue" | "orange" | "green" | "red" | "purple";
+};
+
+export function BudgetSummaryStatCard({
+  title,
+  value,
+  variant = "blue",
+}: BudgetSummaryStatCardProps) {
+  return (
+    <div className={clsx(styles.card, styles[variant])}>
+      <h3 className={styles.title}>{title}</h3>
+      <p className={styles.value}>{value}</p>
+    </div>
+  );
 }
