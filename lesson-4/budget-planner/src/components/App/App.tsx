@@ -9,8 +9,6 @@ import type { Expense } from "@/types/budget";
 
 import styles from "./App.module.css";
 
-type ExpenseTitle = "food" | "transport" | "entertaiment" | "other";
-
 const initialAmounts = {
   food: 150,
   transport: 50,
@@ -18,7 +16,9 @@ const initialAmounts = {
   other: 150,
 };
 
-const resetAmounts = {
+type ExpenseCategory = keyof typeof initialAmounts;
+
+const resetAmounts: typeof initialAmounts = {
   food: 0,
   transport: 0,
   entertaiment: 0,
@@ -33,7 +33,7 @@ export function App() {
   };
 
   const handleChangeExpense = (title: string, delta: number): void => {
-    const key = title.toLowerCase() as ExpenseTitle;
+    const key = title.toLowerCase() as ExpenseCategory;
     setAmounts((prevAmounts) => ({
       ...prevAmounts,
       [key]: Math.max(0, prevAmounts[key] + delta),
@@ -63,8 +63,10 @@ export function App() {
     },
   ];
 
-  const expenses =
-    amounts.food + amounts.transport + amounts.entertaiment + amounts.other;
+  const expenses = Object.values(amounts).reduce(
+    (total, amount) => total + amount,
+    0,
+  );
 
   return (
     <div className={styles.container}>
