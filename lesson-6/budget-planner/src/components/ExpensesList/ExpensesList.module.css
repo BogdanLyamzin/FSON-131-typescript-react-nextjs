@@ -1,0 +1,21 @@
+.list {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.list li:nth-child(2) {
+  --category-background: var(--color-accent-soft);
+  --category-color: var(--color-accent);
+}
+
+.list li:nth-child(3) {
+  --category-background: #f5f3ff;
+  --category-color: #6d28d9;
+}
+
+.list li:nth-child(4) {
+  --category-background: #fff7ed;
+  --category-color: #b45309;
+}

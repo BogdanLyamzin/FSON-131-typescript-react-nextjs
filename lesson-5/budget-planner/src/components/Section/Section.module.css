@@ -1,0 +1,12 @@
+.section {
+  min-width: 0;
+  padding: var(--panel-padding);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.title {
+  margin-bottom: var(--space-4);
+}
