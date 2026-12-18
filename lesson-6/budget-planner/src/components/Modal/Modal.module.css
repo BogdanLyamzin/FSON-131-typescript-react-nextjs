@@ -20,3 +20,24 @@
     border-radius: 8px;
     background-color: rgba(255, 255, 255, 1);
 }
+
+.closeButton {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  background-color: #f1f5f9;
+}
+
+.title {
+  margin-right: 32px;
+  margin-bottom: 12px;
+}

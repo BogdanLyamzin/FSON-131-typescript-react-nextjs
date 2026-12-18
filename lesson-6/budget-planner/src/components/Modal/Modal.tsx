@@ -1,6 +1,7 @@
 import { useId, useEffect } from "react";
 import { createPortal } from "react-dom";
-import type { ReactNode } from "react";
+import { X } from "lucide-react";
+import type { ReactNode, MouseEvent } from "react";
 
 import styles from "./Modal.module.css";
 
@@ -31,7 +32,7 @@ export function Modal({ title, onClose, children }: ModalProps) {
     }
   }, [onClose]);
 
-  const handleBackdropClick = (event)=> {
+  const handleBackdropClick = (event: MouseEvent<HTMLDivElement>)=> {
     if(event.target === event.currentTarget) {
         onClose();
     }
@@ -46,7 +47,16 @@ export function Modal({ title, onClose, children }: ModalProps) {
         aria-labelledby={titleId}
 
       >
-        <h2 id={titleId}>{title}</h2>
+        <h2 id={titleId}  className={styles.title}>{title}</h2>
+        <button
+  type="button"
+  className={styles.closeButton}
+  onClick={onClose}
+  aria-label="Close"
+  autoFocus
+>
+  <X size={20} />
+</button>
         {children}
       </div>
     </div>,

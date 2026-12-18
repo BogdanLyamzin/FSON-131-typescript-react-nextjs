@@ -1,7 +1,7 @@
 import { CircleAlert } from "lucide-react";
 import { useState, useEffect } from "react";
 
-import { CurrencyForm } from "../CurrencyForm/CurrencyForm";
+import { CurrencySelect } from "../CurrencySelect/CurrencySelect";
 import { Section } from "../Section/Section";
 
 import { fetchExchangeRate } from "../../services/currencyService";
@@ -24,6 +24,7 @@ export function CurrencyConverter({ expenses }: CurrencyConverterProps) {
       try {
         setIsLoading(true);
         setIsError(false);
+        setExchangeRate(null);
         const data = await fetchExchangeRate(currency);
         setExchangeRate(data);
       } catch {
@@ -39,7 +40,7 @@ export function CurrencyConverter({ expenses }: CurrencyConverterProps) {
 
   return (
     <Section title="Currency converter">
-      <CurrencyForm currency={currency} onCurrencyChange={handleCurrencyChange} isLoading={isLoading} />
+      <CurrencySelect currency={currency} onCurrencyChange={handleCurrencyChange} isLoading={isLoading} />
 
       {isError && (
         <p className={styles.error} role="alert">
@@ -56,6 +57,7 @@ export function CurrencyConverter({ expenses }: CurrencyConverterProps) {
           </strong>
         </p>
       )}
+      {isLoading && <p>Converting...</p>}
     </Section>
   );
 }

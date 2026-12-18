@@ -1,17 +1,17 @@
 import { ArrowLeftRight, LoaderCircle } from "lucide-react";
-import styles from "./CurrencyForm.module.css";
+import styles from "./CurrencySelect.module.css";
 
-type CurrencyFormProps = {
+type CurrencySelectProps = {
   currency: string;
   onCurrencyChange: (currency: string) => void;
   isLoading: boolean;
 };
 
-export function CurrencyForm({
+export function CurrencySelect({
   currency,
   onCurrencyChange,
   isLoading,
-}: CurrencyFormProps) {
+}: CurrencySelectProps) {
   return (
     <label className={styles.field}>
       Currency
